@@ -334,7 +334,7 @@ export default async function CreatureSpeciesPage({
                 <ul className="flex flex-wrap gap-1.5">
                   {creature.maps.map((m) => (
                     <li key={m}>
-                      <Link
+                      <Link prefetch={false}
                         href={`/maps/${mapSlug(m)}?creature=${creature.slug}`}
                         className="bg-secondary hover:text-primary inline-block rounded-md px-2 py-1 text-sm transition-colors"
                       >
@@ -355,7 +355,7 @@ export default async function CreatureSpeciesPage({
                 )}
                 <Fact label="Cloneable">{creature.cloneable ? 'Yes' : 'No'}</Fact>
                 <Fact label="API">
-                  <Link href={`/api/creatures/${slug}`} target="_blank" className="text-primary font-mono text-sm hover:underline">
+                  <Link prefetch={false} href={`/api/creatures/${slug}`} target="_blank" className="text-primary font-mono text-sm hover:underline">
                     /api/creatures/{slug}
                   </Link>
                 </Fact>

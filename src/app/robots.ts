@@ -7,7 +7,9 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
       // Personal, browser-stored data and the JSON API: nothing for search results.
-      disallow: ['/api/', '/my-creatures'],
+      // Query-string URLs (map tabs/selections, glossary filters) are either served by a
+      // dynamic function or duplicate a prerendered page; the sitemap lists the canonical ones.
+      disallow: ['/api/', '/my-creatures', '/*?'],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   }

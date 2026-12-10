@@ -111,7 +111,7 @@ export function CreatureCard({ creature, imageMode = 'dossier', speciesName = nu
             </p>
             <p className="text-muted-foreground truncate text-sm">
               {creature.apiSlug && !selection ? (
-                <Link
+                <Link prefetch={false}
                   href={`/creatures/${creature.apiSlug}`}
                   className="hover:text-foreground relative z-20 underline-offset-2 hover:underline"
                   title={`View ${speciesTag} species page`}
@@ -204,7 +204,7 @@ export function CreatureCard({ creature, imageMode = 'dossier', speciesName = nu
   return (
     <div className={cardClass}>
       {body}
-      <Link
+      <Link prefetch={false}
         href={`/my-creatures/${creature.id}`}
         aria-label={`${creature.name || creature.dinoNameTag}, level ${creature.level}`}
         className="focus-visible:ring-ring absolute inset-0 z-10 rounded-xl focus-visible:ring-2 focus-visible:outline-none"

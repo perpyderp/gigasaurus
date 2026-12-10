@@ -84,7 +84,7 @@ function overlapScore(spawn: MapCreatureSpawn, areas: Box[]) {
 
 function PickRow({ href, active, icon, label, meta }: { href: string; active: boolean; icon?: ReactNode; label: string; meta?: ReactNode }) {
   return (
-    <Link
+    <Link prefetch={false}
       href={href}
       aria-current={active ? 'true' : undefined}
       className={`flex items-center gap-3 rounded-md px-2 py-1.5 transition-colors ${active ? 'bg-primary text-primary-foreground' : 'hover:bg-secondary'}`}
@@ -269,7 +269,7 @@ export function MapView({ map, query }: { map: MapDetail; query: MapQuery }) {
                     {selectedCreature.page && (
                       <>
                         {' '}
-                        <Link href={`/creatures/${selectedCreature.page}`} className="text-primary font-medium underline-offset-4 hover:underline">
+                        <Link prefetch={false} href={`/creatures/${selectedCreature.page}`} className="text-primary font-medium underline-offset-4 hover:underline">
                           View creature
                         </Link>
                       </>
@@ -290,7 +290,7 @@ export function MapView({ map, query }: { map: MapDetail; query: MapQuery }) {
                   {mostlyIn.map((name, i) => (
                     <span key={name}>
                       {i > 0 && ', '}
-                      <Link href={href({ tab: 'places', place: `region-${toSlug(name)}` })} className="font-medium underline-offset-4 hover:underline">
+                      <Link prefetch={false} href={href({ tab: 'places', place: `region-${toSlug(name)}` })} className="font-medium underline-offset-4 hover:underline">
                         {name}
                       </Link>
                     </span>
@@ -332,7 +332,7 @@ export function MapView({ map, query }: { map: MapDetail; query: MapQuery }) {
                     <ul className="flex flex-wrap gap-1.5">
                       {creaturesHere.map((c) => (
                         <li key={c.id}>
-                          <Link href={href({ tab: 'creatures', creature: c.id })} className={`${chip} hover:text-primary transition-colors`}>
+                          <Link prefetch={false} href={href({ tab: 'creatures', creature: c.id })} className={`${chip} hover:text-primary transition-colors`}>
                             {c.name}
                           </Link>
                         </li>
@@ -358,7 +358,7 @@ export function MapView({ map, query }: { map: MapDetail; query: MapQuery }) {
         <section aria-label="Pick what to show" className="bg-card ring-border rounded-xl ring-1">
           <nav aria-label="Show" className="border-border grid grid-cols-3 gap-1 border-b p-1.5">
             {(['creatures', 'resources', 'places'] as const).map((t) => (
-              <Link
+              <Link prefetch={false}
                 key={t}
                 href={href({ tab: t })}
                 aria-current={tab === t ? 'page' : undefined}
@@ -514,7 +514,7 @@ function MapAbout({ map, facts }: { map: MapDetail; facts: { label: string; valu
                       return (
                         <li key={name}>
                           {page ? (
-                            <Link href={`/creatures/${page.slug}`} className={`${chip} hover:text-primary transition-colors`}>
+                            <Link prefetch={false} href={`/creatures/${page.slug}`} className={`${chip} hover:text-primary transition-colors`}>
                               {name}
                             </Link>
                           ) : (
@@ -554,11 +554,11 @@ function MapAbout({ map, facts }: { map: MapDetail; facts: { label: string; valu
                       return (
                         <li key={name}>
                           {saddle && saddle.creatures[0] ? (
-                            <Link href={`/creatures/${saddle.creatures[0]}`} className={`${chip} hover:text-primary transition-colors`}>
+                            <Link prefetch={false} href={`/creatures/${saddle.creatures[0]}`} className={`${chip} hover:text-primary transition-colors`}>
                               {content}
                             </Link>
                           ) : resource ? (
-                            <Link href={`/resources?q=${encodeURIComponent(resource.name)}`} className={`${chip} hover:text-primary transition-colors`}>
+                            <Link prefetch={false} href={`/resources?q=${encodeURIComponent(resource.name)}`} className={`${chip} hover:text-primary transition-colors`}>
                               {content}
                             </Link>
                           ) : (

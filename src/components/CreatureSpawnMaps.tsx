@@ -33,7 +33,7 @@ export function CreatureSpawnMaps({ slug, name }: { slug: string; name: string }
                 {mostlyIn.map((region, i) => (
                   <span key={region}>
                     {i > 0 && ', '}
-                    <Link
+                    <Link prefetch={false}
                       href={`/maps/${s.map}?tab=places&place=region-${toSlug(region)}`}
                       className="font-medium underline-offset-4 hover:underline"
                     >
@@ -43,10 +43,10 @@ export function CreatureSpawnMaps({ slug, name }: { slug: string; name: string }
                 ))}
               </p>
             )}
-            <Link href={`/maps/${s.map}?creature=${slug}`} className="text-primary font-medium underline-offset-4 hover:underline">
+            <Link prefetch={false} href={`/maps/${s.map}?creature=${slug}`} className="text-primary font-medium underline-offset-4 hover:underline">
               Open {/^the\s/i.test(s.name) ? s.name : `the ${s.name}`} map
             </Link>
-            <Link href={`/maps/${s.map}/${slug}`} className="text-muted-foreground hover:text-foreground underline-offset-4 hover:underline">
+            <Link prefetch={false} href={`/maps/${s.map}/${slug}`} className="text-muted-foreground hover:text-foreground underline-offset-4 hover:underline">
               {name} spawn locations on {s.name}
             </Link>
           </div>
