@@ -143,7 +143,7 @@ function TameRow({ creature: c }: { creature: StoredCreature }) {
 
   return (
     <li>
-      <Link
+      <Link prefetch={false}
         href={`/my-creatures/${c.id}`}
         className="hover:border-primary/60 hover:bg-accent/40 flex h-full items-center gap-3 rounded-lg border p-3 transition-colors"
       >

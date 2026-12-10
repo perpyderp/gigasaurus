@@ -186,14 +186,14 @@ export default function Home() {
             <h2 id="api-heading" className="text-lg font-semibold">Building a tool or a Discord bot?</h2>
             <p className="text-muted-foreground mt-1">
               All of this data is a free JSON API, for example{' '}
-              <Link href="/api/creatures/rex" className="text-foreground font-mono text-sm underline-offset-4 hover:underline">
+              <Link prefetch={false} href="/api/creatures/rex" className="text-foreground font-mono text-sm underline-offset-4 hover:underline">
                 /api/creatures/rex
               </Link>
               .
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Link href="/api/openapi" className={buttonVariants({ variant: 'outline' })}>
+            <Link prefetch={false} href="/api/openapi" className={buttonVariants({ variant: 'outline' })}>
               <Braces aria-hidden /> API reference
             </Link>
             <a href={`${REPO_URL}/tree/main/docs`} target="_blank" rel="noreferrer" className={buttonVariants({ variant: 'outline' })}>

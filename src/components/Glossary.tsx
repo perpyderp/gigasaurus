@@ -95,7 +95,7 @@ export function FilterChips({
   const chip = (value: string | undefined, text: string, count?: number) => {
     const selected = (active ?? '') === (value ?? '')
     return (
-      <Link
+      <Link prefetch={false}
         key={value ?? '__all'}
         href={href(value)}
         aria-current={selected ? 'true' : undefined}
@@ -154,7 +154,7 @@ export function DossierTile({
   meta: ReactNode
 }) {
   return (
-    <Link href={href} className="group block h-full rounded-lg">
+    <Link prefetch={false} href={href} className="group block h-full rounded-lg">
       <div className="bg-plate ring-border group-hover:ring-primary/70 relative aspect-[3/2] overflow-hidden rounded-lg ring-1 transition-shadow">
         {image ? (
           <Image
